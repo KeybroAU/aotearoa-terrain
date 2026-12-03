@@ -15,6 +15,6 @@ In Terrain Builder, **File → Import → Terrain** and choose that file. The he
 
 To drop this into an existing `P:\maps\aotearoa` checkout, replace `source\heightmap_4096.png`, `source\heightmap.json` and `source\objects`, then run the script again. Lake levels and the other absolute heights in `source/objects` are raised with the ground.
 
-The rest of the import steps are in `docs/TERRAIN_BUILDER_GUIDE.md`.
+The full checklist, from the heightmap through object import, layers and (with the map repo) packing a test server, is [docs/TERRAIN_BUILDER_GUIDE.md](docs/TERRAIN_BUILDER_GUIDE.md).
 
 Split out of [aotearoa-dayz-map](https://github.com/KeybroAU/aotearoa-dayz-map).

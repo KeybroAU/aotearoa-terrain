@@ -1,6 +1,8 @@
 # Terrain Builder walkthrough
 
-A step-by-step checklist that takes this repo to a packed `@Aotearoa` mod you can play on. Tick each box as you go. Every number and path below matches what the repo generates, so you can copy them as they are.
+A step-by-step checklist that takes this repo to a Terrain Builder world, then to a packed `@Aotearoa` mod when you also have [aotearoa-dayz-map](https://github.com/KeybroAU/aotearoa-dayz-map). Tick each box as you go.
+
+This repository holds the raised heightmap and the object lists. `setup.bat`, `build_all.bat` and `pack.bat` are in the map repo. Steps 0 to 4 and 6 to 10 finish the world from the files here. Steps 5, 11, 12 and 13 need the map repo for the satellite, the surface mask, the packed mod and the test server.
 
 Menu names are from the Steam version of DayZ Tools. If a menu has moved in your version, the field names are still the same, so search for those.
 
@@ -21,22 +23,21 @@ Menu names are from the Steam version of DayZ Tools. If a menu has moved in your
 
 ---
 
-## 1. Put the map on P: and build the big files
+## 1. Put the source on P: and build the heightmap
 
-- [ ] Copy (or `git clone`) this repo to **`P:\maps\aotearoa`**. The folder must be exactly that, because `config.cpp`, `$PBOPREFIX$` and `layers.cfg` all use `maps\aotearoa`.
-- [ ] Double-click **`setup.bat`** (installs the Python packages, once).
-- [ ] Double-click **`build_all.bat`** and wait about 25 minutes. It ends with `All checks passed` and `All done`.
+- [ ] Copy (or `git clone`) this repo so the Terrain Builder project can see `source\`. If you are building the playable mod, put the full [aotearoa-dayz-map](https://github.com/KeybroAU/aotearoa-dayz-map) checkout at **`P:\maps\aotearoa`** and copy this repo's `source\heightmap_4096.png`, `source\heightmap.json` and `source\objects` over that checkout. `config.cpp` and `layers.cfg` use `maps\aotearoa`.
+- [ ] In a Command Prompt, from this repo:
 
-> Check: these files now exist:
->
-> | File | Size (roughly) |
-> |---|---|
-> | `source\heightmap_4096.asc` | 120 MB |
-> | `source\satellite_25600.png` | 1 to 2 GB |
-> | `source\mask_25600.png` | 30 to 60 MB |
-> | `preview\player_map_4096.jpg` | 1.6 MB |
+```bat
+pip install -r tools\requirements.txt
+python tools\png_to_asc.py
+```
 
-- [ ] **Check the model names before importing objects** (optional now, but it saves a re-import later). In a Command Prompt:
+> Check: the script prints **2.0 .. 587.3 m**, and `source\heightmap_4096.asc` is about 120 MB. The deepest point is above the sea plane at height 0.
+
+The satellite (`source\satellite_25600.png`) and the surface mask (`source\mask_25600.png`) are built by `build_all.bat` in aotearoa-dayz-map. They are not in this repo. Import the heightmap first. Come back to step 5 after that build.
+
+- [ ] **Check the model names before importing objects** (optional, and only in the map repo). In a Command Prompt:
 
   ```bat
   dir /s /b P:\DZ\*.p3d > P:\maps\aotearoa\models.txt
@@ -44,7 +45,7 @@ Menu names are from the Steam version of DayZ Tools. If a menu has moved in your
   python check_models.py ..\models.txt
   ```
 
-  Every model it lists as not found will be skipped by Terrain Builder. Send `models.txt` to the map maintainer, or use `--fix` then `--apply` (see the README).
+  Every model it lists as not found will be skipped by Terrain Builder.
 
 ---
 
